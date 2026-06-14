@@ -1,0 +1,61 @@
+[project]
+name = "pyddl"
+version = "0.1.0"
+description = "Compile Pydantic and dataclass models into PostgreSQL migrations."
+readme = "README.md"
+authors = [{ name = "CBS", email = "34249966+canburaks@users.noreply.github.com" }]
+requires-python = ">=3.12"
+dependencies = [
+    "psycopg[binary]>=3.2.0",
+    "pydantic>=2.11.0",
+]
+
+[project.scripts]
+pyddl = "pyddl.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18.0",
+    "pytest>=8.0.0",
+    "ruff>=0.12.0",
+]
+
+[tool.uv.workspace]
+members = ["packages/*"]
+exclude = ["packages/seeds"]
+
+[tool.pyddl]
+model_packages = []
+migrations_dir = "schemas"
+database_url_env = "DATABASE_URL"
+postgres_schema = "public"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "Q"]
+ignore = ["F401"]
+
+[tool.ruff.lint.flake8-quotes]
+avoid-escape = false
+docstring-quotes = "double"
+inline-quotes = "double"
+multiline-quotes = "double"
+
+[tool.ruff.format]
+indent-style = "space"
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+
+[build-system]
+requires = ["uv_build>=0.11.17,<0.12.0"]
+build-backend = "uv_build"
